@@ -61,19 +61,13 @@ END;
 ## How to Run
 
 1. Install dependencies:
-   ```bash
    pip install -r requirements.txt
-   ```
-2. Set up the database — run `sales_intelligent_hub.sql` in MySQL Workbench to create the schema and trigger, then import the dataset CSVs (branches, users, customer_sales, payment_splits) via the Table Data Import Wizard.
-3. Update your MySQL password in `db_connection.py`.
-4. Fix imported passwords into proper bcrypt hashes:
-   ```bash
-   python fix_imported_passwords.py
-   ```
+2. Set up the database: run the CREATE DATABASE, CREATE TABLE and trigger part of sales_intelligent_hub.sql in MySQL (Workbench or terminal). Skip the test INSERT, TRUNCATE and query lines further down in that file.
+3. Update your MySQL password in db_connection.py.
+4. Load the dataset (this also hashes the passwords with bcrypt):
+   python3 import_data.py
 5. Launch the app:
-   ```bash
-   python -m streamlit run app.py
-   ```
+   python3 -m streamlit run app.py
 
 ## Test Login Credentials
 
